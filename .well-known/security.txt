@@ -1,0 +1,5 @@
+Contact: https://github.com/Naro-Equals/Neralu-Heroes-Tierra/issues
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://naro-equals.github.io/Neralu-Heroes-Tierra/.well-known/security.txt
+Policy: https://github.com/Naro-Equals/Neralu-Heroes-Tierra/blob/main/SECURITY.md

@@ -1,7 +1,12 @@
-﻿<!doctype html>
+<!doctype html>
+<!-- Sello Neralu: MN-HEROES-2026-4b8e02d7 · © 2026 Abraham García / Mundo Neralu -->
 <html lang="es">
 <head>
   <meta charset="utf-8" />
+  <meta name="author" content="Abraham García / Mundo Neralu" />
+  <meta name="copyright" content="© 2026 Abraham García / Mundo Neralu — Todos los derechos reservados" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IGP1PHUKl1jA/G9mnj7yMuadRO5NFTeW48FcUVduzNQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mundo Neralu · Héroes de Tierra</title>
   <style>
@@ -39,7 +44,14 @@
     ];
     const lista = document.getElementById("lista"), conteo = document.getElementById("conteo");
     function pintar() {
-      lista.innerHTML = heroes.map(h => `<article><div class="role">${h.oficio}</div><h2>${h.nombre}</h2><p>${h.bio}</p><div class="nota">${h.nota}</div></article>`).join("");
+      lista.replaceChildren(...heroes.map(h => {
+        const a=document.createElement("article");
+        const role=document.createElement("div"); role.className="role"; role.textContent=h.oficio;
+        const h2=document.createElement("h2"); h2.textContent=h.nombre;
+        const p=document.createElement("p"); p.textContent=h.bio;
+        const nota=document.createElement("div"); nota.className="nota"; nota.textContent=h.nota;
+        a.append(role,h2,p,nota); return a;
+      }));
       conteo.textContent = `${heroes.length} registros`;
     }
     document.getElementById("btnAgregar").addEventListener("click", () => {
