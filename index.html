@@ -1,0 +1,52 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mundo Neralu · Héroes de Tierra</title>
+  <style>
+    :root { --bg:#090a0f; --panel:#12151e; --text:#eef2f7; --muted:#9aa5b8; --accent:#00e5ff; --line:#252b3b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Georgia,"Times New Roman",serif; padding:28px; }
+    .wrap { max-width:860px; margin:0 auto; }
+    header { border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:22px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline; }
+    h1 { margin:0; font-size:28px; font-weight:600; }
+    .meta { font-family:system-ui,sans-serif; font-size:13px; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+    article { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; }
+    .role { font-family:system-ui,sans-serif; font-size:12px; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; }
+    h2 { margin:6px 0 8px; font-size:20px; }
+    p { margin:0 0 10px; color:var(--muted); line-height:1.55; font-size:15px; }
+    .nota { font-family:system-ui,sans-serif; font-size:13px; color:var(--text); border-left:2px solid var(--accent); padding-left:10px; }
+    button { margin-top:18px; background:transparent; color:var(--text); border:1px solid var(--line); padding:8px 14px; border-radius:8px; cursor:pointer; font-family:system-ui,sans-serif; }
+    button:hover { border-color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div><h1>Héroes de Tierra</h1><div class="meta">Archivo local · Mundo Neralu</div></div>
+      <div class="meta" id="conteo"></div>
+    </header>
+    <section class="grid" id="lista"></section>
+    <button id="btnAgregar" type="button">Añadir ficha de campo</button>
+  </div>
+  <script>
+    const heroes = [
+      { nombre: "Don Aurelio", oficio: "Mecánico de barrio", bio: "Endereza chasis y salva motores viejos sin refacciones caras.", nota: "Regla: si truena parejo, no lo abras por gusto." },
+      { nombre: "Carmen Ortiz", oficio: "Enfermera de turno", bio: "Sostiene guardias nocturnas cuando el hospital se queda corto.", nota: "Lleva siempre gasa extra y agua fría." },
+      { nombre: "Ramiro Solís", oficio: "Operador de ruta", bio: "Conoce cada bache del oriente y avisa antes de que cierre el paso.", nota: "Sale diez minutos antes cuando hay llovizna." }
+    ];
+    const lista = document.getElementById("lista"), conteo = document.getElementById("conteo");
+    function pintar() {
+      lista.innerHTML = heroes.map(h => `<article><div class="role">${h.oficio}</div><h2>${h.nombre}</h2><p>${h.bio}</p><div class="nota">${h.nota}</div></article>`).join("");
+      conteo.textContent = `${heroes.length} registros`;
+    }
+    document.getElementById("btnAgregar").addEventListener("click", () => {
+      heroes.push({ nombre: `Enlace #${heroes.length + 1}`, oficio: "Coordinación local", bio: "Ficha agregada en sesión sin conexión.", nota: "Pendiente de validar en libreta." });
+      pintar();
+    });
+    pintar();
+  </script>
+</body>
+</html>
